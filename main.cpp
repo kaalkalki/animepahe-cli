@@ -4,11 +4,6 @@
 #include <string>
 #include <utils.hpp>
 #include <animepahe.hpp>
-#ifdef _WIN32
-#include <githubupdater.hpp>
-#else
-#include "include/githubupdater_stub.h"
-#endif
 
 using namespace AnimepaheCLI;
 
@@ -50,17 +45,10 @@ int main(int argc, char *argv[])
     try
     {
         auto result = options.parse(argc, argv);
-        GitHubUpdater updater("Danushka-Madushan", "animepahe-cli", VERSION);
 
         if (result.count("help"))
         {
             fmt::print("{}\n", options.help());
-            return 0;
-        }
-
-        if (result.count("upgrade"))
-        {
-            updater.checkAndUpdate();
             return 0;
         }
 
@@ -99,16 +87,6 @@ int main(int argc, char *argv[])
         }
 
         fmt::print("\n * Animepahe-CLI ({}) https://github.com/Danushka-Madushan/animepahe-cli \n", VERSION);
-
-        /* check for updates */
-        auto release = updater.checkForUpdate();
-        if (release)
-        {
-            fmt::print("\n * Update available : ");
-            fmt::print(fmt::fg(fmt::color::lime_green), release->tag_name);
-            fmt::print(" (use --upgrade to self update)");
-            fmt::print("\n");
-        }
 
         // Create an instance of Animepahe and call the extractor method
         Animepahe animepahe;

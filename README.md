@@ -36,8 +36,7 @@ This is a **beta version** and may encounter issues during operation. The curren
 git clone https://github.com/Danushka-Madushan/animepahe-cli.git
 cd animepahe-cli
 mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release
-cmake --build . --config Release
+cmake --build build -j$(nproc) --verbose
 ```
 
 ## 📖 Usage

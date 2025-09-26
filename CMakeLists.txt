@@ -74,13 +74,7 @@ set(SRC_FILES
   libs/kwikpahe.cpp
   libs/downloader.cpp
   libs/ziputils.cpp
-  resource.rc
 )
-
-# Include Windows-only updater
-if(WIN32)
-  list(APPEND SRC_FILES libs/githubupdater.cpp)
-endif()
 
 add_executable(animepahe-cli-beta ${SRC_FILES})
 
